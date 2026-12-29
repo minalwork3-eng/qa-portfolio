@@ -1,0 +1,35 @@
+meta {
+  name: Create booking
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/booking
+  body: json
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "firstname": "Test",
+    "lastname": "User",
+    "totalprice": 100,
+    "depositpaid": true,
+    "bookingdates": { "checkin": "2027-01-10", "checkout": "2027-01-12" }
+  }
+}
+
+script:post-response {
+  bru.setVar("bookingId", res.body.bookingid);
+}
+
+tests {
+  test("booking is created", function() {
+    expect(res.status).to.equal(200);
+    expect(res.body.booking.firstname).to.equal("Test");
+  });
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Health check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/ping
+}
+
+tests {
+  test("service is up", function() {
+    expect(res.status).to.equal(201);
+  });
+}
